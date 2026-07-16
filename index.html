@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Carolina — Beachside Duplex with Private Pool · Carolina, Puerto Rico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A33; --accent:#8A7C5C; --accent-dark:#6f6349;
+    --paper:#F2EFE9; --paper-2:#E9E4DA; --text:#33383c; --white:#fff; --max:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;color:var(--ink);font-weight:500;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:'Inter';font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:15px 30px;border-radius:2px;font-weight:600;font-size:14px;letter-spacing:.03em;transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);border:none;cursor:pointer}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,42,51,.18)}
+  .btn-ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.09s}.reveal.d2{transition-delay:.18s}.reveal.d3{transition-delay:.27s}.reveal.d4{transition-delay:.36s}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* NAV */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,0);transition:background .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);border-bottom:1px solid transparent}
+  header.nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom-color:#ece7de;box-shadow:0 4px 24px rgba(31,42,51,.05)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{font-family:'Fraunces';font-size:22px;font-weight:600;letter-spacing:.01em;color:#fff;transition:color .35s var(--ease)}
+  header.nav.scrolled .brand{color:var(--ink)}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;font-size:14px;font-weight:500}
+  .nav-links a{color:#fff;opacity:.9;transition:opacity .2s,color .35s var(--ease)}
+  header.nav.scrolled .nav-links a{color:var(--ink);opacity:.8}
+  .nav-links a:hover{opacity:1}
+  .nav .btn{padding:11px 22px}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+  .hero-bg{position:absolute;inset:-8% 0 0 0;background-size:cover;background-position:center;will-change:transform;z-index:1}
+  .hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,28,34,.35) 0%,rgba(20,28,34,.35) 45%,rgba(20,28,34,.82) 100%)}
+  .hero .wrap{position:relative;z-index:3;padding-top:70px;padding-bottom:74px;width:100%}
+  .hero .eyebrow{color:#e7dcc4}
+  .hero h1{color:#fff;font-size:clamp(40px,6.4vw,74px);font-weight:500;max-width:15ch;margin-bottom:22px;letter-spacing:-.01em}
+  .hero p.lead{font-size:clamp(16px,2vw,20px);max-width:54ch;opacity:.96;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-cta .rating{margin-left:6px;font-size:14px;opacity:.96}
+  .hero-cta .rating strong{font-size:16px}
+  .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;color:#fff;font-size:11px;letter-spacing:.25em;text-transform:uppercase;opacity:.85;animation:bob 2.2s var(--ease) infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* FACT BAR */
+  .facts{background:var(--ink);color:#fff}
+  .facts .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:30px 28px}
+  .fact{display:flex;flex-direction:column;min-width:90px}
+  .fact b{font-family:'Fraunces';font-size:26px;font-weight:500;color:#fff}
+  .fact span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c2c8;margin-top:2px}
+
+  section{padding:96px 0}
+  .section-head{max-width:660px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px;letter-spacing:-.01em}
+  .section-head p{font-size:17px;color:#5a5f63}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .about-copy p{margin-bottom:18px;font-size:16.5px}
+  .about-photo{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px rgba(31,42,51,.18)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .about-photo:hover img{transform:scale(1.05)}
+  .about-badge{position:absolute;left:-18px;bottom:26px;background:#fff;padding:16px 22px;border-radius:3px;box-shadow:0 14px 30px rgba(31,42,51,.16)}
+  .about-badge b{font-family:'Fraunces';font-size:30px;color:var(--ink);display:block;line-height:1}
+  .about-badge span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:36px}.about-badge{left:16px}}
+
+  /* HIGHLIGHTS */
+  .highlights{background:var(--paper)}
+  .hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .hl{background:#fff;border-radius:4px;border:1px solid #ece7de;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .hl:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(31,42,51,.12)}
+  .hl .ph{height:180px;overflow:hidden}
+  .hl .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .hl:hover .ph img{transform:scale(1.08)}
+  .hl .bd{padding:28px 30px 34px}
+  .hl h3{font-size:21px;margin-bottom:10px}
+  .hl p{font-size:15px;color:#5a5f63}
+  @media(max-width:820px){.hl-grid{grid-template-columns:1fr}}
+
+  /* GALLERY */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gal-grid a{position:relative;overflow:hidden;border-radius:3px;display:block}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .gal-grid a:hover img{transform:scale(1.09)}
+  .gal-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,28,34,.28));opacity:0;transition:opacity .4s}
+  .gal-grid a:hover::after{opacity:1}
+  .g-tall{grid-row:span 2}.g-wide{grid-column:span 2}
+  @media(max-width:820px){.gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.g-wide{grid-column:span 2}.g-tall{grid-row:span 1}}
+
+  /* SLEEP */
+  .sleep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .room{border:1px solid #e6e1d7;border-radius:4px;overflow:hidden;background:#fff;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .room:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(31,42,51,.12)}
+  .room .ph{aspect-ratio:5/4;overflow:hidden}
+  .room .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .room:hover .ph img{transform:scale(1.07)}
+  .room .rl{padding:15px 18px}
+  .room .rl b{font-family:'Fraunces';font-weight:500;color:var(--ink);font-size:16px;display:block}
+  .room .rl span{font-size:14px;color:#6b7075}
+  @media(max-width:900px){.sleep-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* AMENITIES */
+  .amen{background:var(--paper)}
+  .amen-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .amen-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}
+  .amen-grid li{list-style:none;padding:13px 0;border-bottom:1px solid #e2ddd2;font-size:15.5px;display:flex;gap:11px;align-items:center;color:var(--ink)}
+  .amen-grid li .d{color:var(--accent);font-size:16px}
+  .amen-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:440px}
+  .amen-photos img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+  .amen-photos .big{grid-row:span 2}
+  @media(max-width:900px){.amen-wrap{grid-template-columns:1fr;gap:36px}.amen-grid{grid-template-columns:1fr 1fr}.amen-photos{height:320px}}
+  @media(max-width:520px){.amen-grid{grid-template-columns:1fr}}
+
+  /* REVIEWS */
+  .rev-top{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center;margin-bottom:52px}
+  .rev-score{text-align:center}
+  .rev-score .big{font-family:'Fraunces';font-size:78px;color:var(--ink);line-height:1}
+  .rev-score .stars{color:var(--accent);font-size:20px;letter-spacing:3px;margin:8px 0}
+  .rev-score .cnt{font-size:14px;color:#6b7075}
+  .rev-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+  .bar b{font-size:14px;color:var(--ink);display:flex;justify-content:space-between;margin-bottom:6px;font-weight:600}
+  .bar .track{height:5px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+  .bar .fill{height:100%;width:0;background:var(--accent);transition:width 1.3s var(--ease)}
+  .marquee{position:relative;overflow:hidden;margin:0 -28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .marquee-track{display:flex;gap:24px;width:max-content;padding:6px 28px;animation:scroll 70s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(calc(-50% - 12px))}}
+  .rev{background:#fff;border:1px solid #ece7de;border-radius:4px;padding:28px 26px;width:360px;flex:0 0 auto}
+  .rev .stars{color:var(--accent);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+  .rev p{font-size:15px;color:#4a4f53;margin-bottom:20px}
+  .rev .who{display:flex;align-items:center;gap:12px}
+  .rev .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#b6a986);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:18px}
+  .rev .who b{display:block;color:var(--ink);font-size:14px}
+  .rev .who span{font-size:13px;color:#8a8f93}
+  @media(max-width:900px){.rev-top{grid-template-columns:1fr;gap:36px}.rev-bars{grid-template-columns:1fr}}
+
+  /* LOCATION */
+  .loc{position:relative;color:#fff;background:var(--ink)}
+  .loc-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22}
+  .loc .wrap{position:relative;z-index:2}
+  .loc h2{color:#fff}.loc .section-head p{color:#c3ccd1}
+  .loc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:14px}
+  .loc-item b{font-family:'Fraunces';font-size:22px;color:#fff;display:block;margin-bottom:6px}
+  .loc-item span{font-size:14px;color:#b9c2c8}
+  @media(max-width:820px){.loc-grid{grid-template-columns:1fr 1fr}}
+
+  /* HOST */
+  .host-card{display:flex;gap:28px;align-items:center;background:var(--paper);border-radius:5px;padding:38px 42px;max-width:740px}
+  .host-av{width:84px;height:84px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#b6a986);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:34px}
+  .host-card h3{font-size:24px;margin-bottom:4px}
+  .host-card p{font-size:15px;color:#5a5f63}
+  @media(max-width:560px){.host-card{flex-direction:column;text-align:center}}
+
+  /* CTA */
+  .cta{position:relative;color:#fff;text-align:center;overflow:hidden}
+  .cta-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .cta-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(31,42,51,.82),rgba(58,74,82,.78))}
+  .cta .wrap{position:relative;z-index:2}
+  .cta h2{color:#fff;font-size:clamp(30px,4vw,48px);max-width:17ch;margin:0 auto 18px}
+  .cta p{max-width:48ch;margin:0 auto 30px;opacity:.95;font-size:17px}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#aeb7bd;padding:56px 0 40px}
+  .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  footer .brand{color:#fff}
+  footer a{color:#aeb7bd}footer a:hover{color:#fff}
+  .foot-links{display:flex;gap:44px;flex-wrap:wrap;font-size:14px}
+  .foot-col b{color:#fff;display:block;margin-bottom:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .foot-col a{display:block;margin-bottom:7px}
+  .foot-bottom{border-top:1px solid #33414a;margin-top:42px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Casa <span>Carolina</span></div>
+    <nav class="nav-links">
+      <a href="#about">The Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#sleep">Sleeping</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="#book" class="btn">Check Availability</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg" style="background-image:url('hero-pool.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal in">Carolina · Puerto Rico</div>
+    <h1 class="reveal in d1">A Beachside Duplex with a Private Pool</h1>
+    <p class="lead reveal in d2">Renovated island retreat for families and large groups — five minutes from the airport, minutes from the beach, and one of the few homes in the area with its own pool.</p>
+    <div class="hero-cta reveal in d3">
+      <a href="#book" class="btn">Book Your Stay</a>
+      <a href="#about" class="btn btn-ghost" style="border-color:#fff;color:#fff">Explore the Home</a>
+      <span class="rating">★ <strong>4.77</strong> · 71 reviews</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- FACT BAR -->
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b><span class="count" data-to="16">0</span>+</b><span>Guests</span></div>
+    <div class="fact"><b class="count" data-to="5">0</b><span>Bedrooms</span></div>
+    <div class="fact"><b class="count" data-to="7">0</b><span>Beds</span></div>
+    <div class="fact"><b class="count" data-to="2">0</b><span>Baths</span></div>
+    <div class="fact"><b>Pool</b><span>Private · 24h</span></div>
+    <div class="fact"><b>Pets</b><span>Welcome</span></div>
+    <div class="fact"><b>Self</b><span>Check-in</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="eyebrow reveal">Welcome to Casa Carolina</div>
+      <h2 class="reveal d1" style="font-size:clamp(28px,4vw,40px);margin-bottom:22px">Your home away from home in Puerto Rico</h2>
+      <p class="reveal d1">Just five minutes from the airport, Casa Carolina pairs comfort with convenience — restaurants, shopping centers, and beaches all sit five to ten minutes away.</p>
+      <p class="reveal d2">Freshly renovated and thoughtfully decorated, the home is ideal for families or large groups. You'll have two private units with fully equipped kitchens, a pool table, a private pool, and an 8K TV.</p>
+      <p class="reveal d3">Pet-friendly and built for togetherness, it's a relaxed island base with unparalleled hospitality. Welcome to Puerto Rico.</p>
+      <a href="#book" class="btn reveal d3" style="margin-top:12px">Check Availability</a>
+    </div>
+    <div class="about-photo reveal d2">
+      <img src="about-pool-home.jpg" alt="Casa Carolina pool and home" loading="lazy">
+      <div class="about-badge"><b>4.77★</b><span>71 guest reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why guests love it</div>
+      <h2>Little things that make the stay</h2>
+    </div>
+    <div class="hl-grid">
+      <div class="hl reveal"><div class="ph"><img src="highlight-pool.jpg" alt="Private pool" loading="lazy"></div><div class="bd"><h3>Dive right in</h3><p>One of the few places in the area with its own private pool — open all year, all day.</p></div></div>
+      <div class="hl reveal d1"><div class="ph"><img src="highlight-lounge.jpg" alt="Covered outdoor lounge" loading="lazy"></div><div class="bd"><h3>Self check-in</h3><p>Let yourself in with the smart lock and settle in on your own schedule.</p></div></div>
+      <div class="hl reveal d2"><div class="ph"><img src="highlight-living.jpg" alt="Spacious living area" loading="lazy"></div><div class="bd"><h3>Extra spacious</h3><p>Two full units across a duplex — guests consistently praise the room to spread out.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">A look inside</div>
+      <h2>From poolside to pool table</h2>
+      <p>Two modern units, a resort-style backyard, and spaces designed for large groups to gather and unwind.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <a href="gallery-pool-deck.jpg" class="g-wide g-tall"><img src="gallery-pool-deck.jpg" alt="Pool and lounge deck" loading="lazy"></a>
+      <a href="gallery-outdoor-kitchen.jpg"><img src="gallery-outdoor-kitchen.jpg" alt="Outdoor kitchen and bar" loading="lazy"></a>
+      <a href="gallery-hottub.jpg"><img src="gallery-hottub.jpg" alt="Hot tub" loading="lazy"></a>
+      <a href="gallery-pooltable.jpg"><img src="gallery-pooltable.jpg" alt="Pool table" loading="lazy"></a>
+      <a href="gallery-kitchen.jpg"><img src="gallery-kitchen.jpg" alt="Modern kitchen" loading="lazy"></a>
+      <a href="gallery-dining.jpg" class="g-wide"><img src="gallery-dining.jpg" alt="Dining area" loading="lazy"></a>
+      <a href="gallery-bath.jpg"><img src="gallery-bath.jpg" alt="Marble bathroom" loading="lazy"></a>
+      <a href="gallery-living.jpg"><img src="gallery-living.jpg" alt="Living room" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- SLEEP -->
+<section id="sleep" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Where you'll sleep</div>
+      <h2>Room for sixteen, comfortably</h2>
+      <p>Two units — three bedrooms downstairs plus a private two-bedroom apartment upstairs, with flexible living-room bedding for larger groups.</p>
+    </div>
+    <div class="sleep-grid">
+      <div class="room reveal"><div class="ph"><img src="bedroom-1.jpg" alt="Bedroom 1" loading="lazy"></div><div class="rl"><b>Bedroom 1</b><span>1 double bed</span></div></div>
+      <div class="room reveal d1"><div class="ph"><img src="bedroom-2.jpg" alt="Bedroom 2" loading="lazy"></div><div class="rl"><b>Bedroom 2</b><span>1 double bed</span></div></div>
+      <div class="room reveal d2"><div class="ph"><img src="bedroom-3.jpg" alt="Bedroom 3" loading="lazy"></div><div class="rl"><b>Bedroom 3</b><span>1 queen bed</span></div></div>
+      <div class="room reveal d3"><div class="ph"><img src="bedroom-4.jpg" alt="Bedroom 4" loading="lazy"></div><div class="rl"><b>Bedroom 4</b><span>1 queen bed</span></div></div>
+      <div class="room reveal"><div class="ph"><img src="bedroom-5.jpg" alt="Bedroom 5" loading="lazy"></div><div class="rl"><b>Bedroom 5</b><span>2 single beds</span></div></div>
+      <div class="room reveal d1"><div class="ph"><img src="living-1.jpg" alt="Living room 1" loading="lazy"></div><div class="rl"><b>Living room 1</b><span>1 sofa bed</span></div></div>
+      <div class="room reveal d2"><div class="ph"><img src="living-2.jpg" alt="Living room 2" loading="lazy"></div><div class="rl"><b>Living room 2</b><span>1 air mattress</span></div></div>
+      <div class="room reveal d3"><div class="ph"><img src="bedroom-extra.jpg" alt="Extra space" loading="lazy"></div><div class="rl"><b>Little ones</b><span>Baby playpen on request</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities" class="amen">
+  <div class="wrap amen-wrap">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:28px">
+        <div class="eyebrow">What this place offers</div>
+        <h2>Equipped for an easy stay</h2>
+      </div>
+      <ul class="amen-grid reveal d1">
+        <li><span class="d">—</span> Private outdoor pool · 24h</li>
+        <li><span class="d">—</span> Two equipped kitchens</li>
+        <li><span class="d">—</span> Free parking on premises</li>
+        <li><span class="d">—</span> Fast Wifi</li>
+        <li><span class="d">—</span> Dedicated workspace</li>
+        <li><span class="d">—</span> Pets allowed</li>
+        <li><span class="d">—</span> 77" HDTV · Prime &amp; Netflix</li>
+        <li><span class="d">—</span> Pool table</li>
+        <li><span class="d">—</span> Free washer — in unit</li>
+        <li><span class="d">—</span> Free dryer — in unit</li>
+        <li><span class="d">—</span> Self check-in · smart lock</li>
+        <li><span class="d">—</span> Security cameras</li>
+      </ul>
+      <p style="margin-top:30px" class="reveal d2"><a href="#book" class="btn btn-ghost">See all 59 amenities</a></p>
+    </div>
+    <div class="amen-photos reveal d1">
+      <img class="big" src="amenity-kitchen.jpg" alt="Kitchen" loading="lazy">
+      <img src="gallery-hottub.jpg" alt="Hot tub" loading="lazy">
+      <img src="gallery-pooltable.jpg" alt="Pool table" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Guest stories</div>
+      <h2>Rated 4.77 across 71 stays</h2>
+    </div>
+    <div class="rev-top">
+      <div class="rev-score reveal">
+        <div class="big">4.77</div>
+        <div class="stars">★★★★★</div>
+        <div class="cnt">71 reviews · 80% five-star</div>
+      </div>
+      <div class="rev-bars reveal d1">
+        <div class="bar"><b>Communication <span>5.0</span></b><div class="track"><div class="fill" data-w="100%"></div></div></div>
+        <div class="bar"><b>Check-in <span>4.9</span></b><div class="track"><div class="fill" data-w="98%"></div></div></div>
+        <div class="bar"><b>Accuracy <span>4.8</span></b><div class="track"><div class="fill" data-w="96%"></div></div></div>
+        <div class="bar"><b>Cleanliness <span>4.7</span></b><div class="track"><div class="fill" data-w="94%"></div></div></div>
+        <div class="bar"><b>Value <span>4.7</span></b><div class="track"><div class="fill" data-w="94%"></div></div></div>
+        <div class="bar"><b>Location <span>4.6</span></b><div class="track"><div class="fill" data-w="92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee reveal">
+    <div class="marquee-track" id="revTrack">
+      <div class="rev"><div class="stars">★★★★★</div><p>"This is by far the best Airbnb I have rented. It was exactly what was promoted — very clean, neat, and right at home. The hosts were very responsive and helpful, and the place fit our family comfortably."</p><div class="who"><div class="av">J</div><div><b>Joy</b><span>Stayed with kids</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"The location is perfect — a very easy drive to get everywhere you want to go. The place was spacious and well maintained. Check-in was super easy and the hosts communicated with us throughout. Would definitely book again."</p><div class="who"><div class="av">K</div><div><b>Kadisha</b><span>Roselle, New Jersey</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Stevie's and Katerine's place is absolutely amazing. It is exactly how it's outlined in the listing. Great host, very communicative — the house looked like the pictures with very minimal wear."</p><div class="who"><div class="av">J</div><div><b>Jathishan</b><span>Markham, Canada</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"The location made it very easy to access multiple areas and the unit is very well equipped. We had one small A/C issue and the host was quick to respond and had it repaired the next morning. Very attentive hosts."</p><div class="who"><div class="av">M</div><div><b>Marcelo</b><span>Austin, Texas</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Stevie was a great host, very communicative. The house looked like the pictures, had very minimal wear and was very clean. Location was very easy to Uber to and from, and the neighbors were very kind."</p><div class="who"><div class="av">A</div><div><b>Alexis</b><span>5 years on Airbnb</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Had a comfortable stay, local stores nearby, and host communication was good. Had a great time with my family!"</p><div class="who"><div class="av">I</div><div><b>Ian</b><span>Cary, North Carolina</span></div></div></div>
+    </div>
+  </div>
+  <div class="wrap"><p style="margin-top:36px" class="reveal"><a href="#book" class="btn btn-ghost">Read all 71 reviews</a></p></div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="loc">
+  <div class="loc-bg" style="background-image:url('location-facade.jpg')"></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The neighborhood</div>
+      <h2>Central, quiet, and close to everything</h2>
+      <p>Set in a calm residential pocket of Carolina — easy to reach the tourist spots without the crowds, with a quiet-hours policy after 10pm that keeps the street peaceful.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-item reveal"><b>5 min</b><span>To the airport (SJU)</span></div>
+      <div class="loc-item reveal d1"><b>5–10 min</b><span>To the beach</span></div>
+      <div class="loc-item reveal d2"><b>5–10 min</b><span>Restaurants &amp; dining</span></div>
+      <div class="loc-item reveal d3"><b>5–10 min</b><span>Shopping centers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section>
+  <div class="wrap">
+    <div class="host-card reveal">
+      <div class="host-av">S</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Your hosts</div>
+        <h3>Hosted by Stevie &amp; Katerine</h3>
+        <p>Two years of hosting and a 5.0 communication rating. Guests describe them as responsive, helpful, and quick to sort out anything that comes up — the kind of hosts who make a stay effortless.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="book" class="cta">
+  <div class="cta-bg" style="background-image:url('cta-pool.jpg')"></div>
+  <div class="cta-ov"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal" style="color:#e7dcc4">Plan your stay</div>
+    <h2 class="reveal d1">Your island escape is a message away</h2>
+    <p class="reveal d2">Check availability, ask about dates, or reserve Casa Carolina for your next family trip or group getaway.</p>
+    <a href="https://www.airbnb.com/rooms/1039961677085405582" target="_blank" rel="noopener" class="btn reveal d3" style="background:#fff;color:var(--ink)">Book on Airbnb</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="brand">Casa <span style="color:var(--accent)">Carolina</span></div>
+        <p style="max-width:34ch;margin-top:12px;font-size:14px">A renovated beachside duplex with a private pool in Carolina, Puerto Rico — built for families and large groups.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <b>Explore</b>
+          <a href="#about">The Home</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#sleep">Sleeping</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <b>Stay</b>
+          <a href="#book">Check Availability</a>
+          <a href="#location">Location</a>
+          <a href="https://www.airbnb.com/rooms/1039961677085405582" target="_blank" rel="noopener">Book on Airbnb</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Casa Carolina · Carolina, Puerto Rico</span>
+      <span>16+ guests · 5 bd · 2 ba · Private pool · Pet-friendly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav state
+  const nav=document.getElementById('nav');
+  const onScroll=()=>{ nav.classList.toggle('scrolled', window.scrollY>60); };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Hero parallax
+  const heroBg=document.getElementById('heroBg');
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    if(y<window.innerHeight){ heroBg.style.transform='translateY('+(y*0.35)+'px) scale(1.05)'; }
+  },{passive:true});
+
+  // Scroll reveal
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  // Count-up stats
+  const counters=document.querySelectorAll('.count');
+  const cio=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target, to=+el.dataset.to; let n=0;
+      const step=Math.max(1,Math.round(to/28));
+      const t=setInterval(()=>{ n+=step; if(n>=to){n=to;clearInterval(t);} el.textContent=n; },28);
+      cio.unobserve(el);
+    });
+  },{threshold:.6});
+  counters.forEach(c=>cio.observe(c));
+
+  // Review rating bars fill when in view
+  const bio=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w); bio.unobserve(e.target); } });
+  },{threshold:.3});
+  document.querySelectorAll('.rev-bars').forEach(b=>bio.observe(b));
+
+  // Seamless marquee (duplicate the review set once)
+  const track=document.getElementById('revTrack');
+  if(track){ track.innerHTML+=track.innerHTML; }
+</script>
+</body>
+</html>
